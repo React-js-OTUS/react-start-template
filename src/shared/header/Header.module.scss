@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  background-color: var(--header-bg-color);
+  color: white;
+  padding: 10px;
+  min-height: 50px;
+  z-index: 1000;
+}
+
+.left {
+  display: flex;
+  gap: 10px;
+}
+
+.right {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
