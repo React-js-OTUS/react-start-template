@@ -1,0 +1,11 @@
+.app-layout {
+  min-height: 100vh;
+  background: var(--color-bg, #f9fafb);
+  color: var(--color-text, #111827);
+}
+
+.app-layout__main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
