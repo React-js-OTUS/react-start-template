@@ -1,17 +1,22 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router-dom';
+import { store } from 'src/app/store';
+import { APP_BASENAME } from './config';
+import { AppInitializer } from './providers/AppInitializer';
+import { AppLoader } from './providers/AppLoader';
+import { FormsApp } from './FormsApp';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Текст писать тут
-        </p>
-      </header>
-    </div>
+    <Provider store={store}>
+      <AppInitializer>
+        <BrowserRouter basename={APP_BASENAME}>
+          <AppLoader />
+          <FormsApp />
+        </BrowserRouter>
+      </AppInitializer>
+    </Provider>
   );
 }
 
