@@ -1,17 +1,19 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { AuthProvider } from 'src/features/auth';
+import { OperationsProvider } from 'src/entities/operation';
+import { BrowserRouter } from 'react-router-dom';
+import { APP_BASENAME } from './config';
+import { FormsApp } from './FormsApp';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Текст писать тут
-        </p>
-      </header>
-    </div>
+    <AuthProvider>
+      <OperationsProvider>
+        <BrowserRouter basename={APP_BASENAME}>
+          <FormsApp />
+        </BrowserRouter>
+      </OperationsProvider>
+    </AuthProvider>
   );
 }
 
